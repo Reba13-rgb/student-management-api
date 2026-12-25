@@ -48,6 +48,25 @@ app.get("/students", (req, res) => {
         students: students
     });
 });
+// READ one student by ID
+app.get("/students/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const student = students.find(
+        (student) => student.id === id
+    );
+
+    if (!student) {
+        return res.status(404).json({
+            message: "Student not found"
+        });
+    }
+
+    res.status(200).json({
+        message: "Student retrieved successfully",
+        student: student
+    });
+});
 
 // UPDATE a student
 app.put("/students/:id", (req, res) => {
